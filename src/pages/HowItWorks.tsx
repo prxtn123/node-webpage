@@ -102,7 +102,7 @@ export default function HowItWorks() {
             Edge AI Safety Monitoring
           </p>
           <h1 className="text-5xl md:text-6xl lg:text-[72px] font-semibold text-foreground tracking-tight leading-[1.05] mb-6">
-            What is node?
+            How node works on a UK warehouse site
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             An intelligent safety system for warehouses and manufacturing facilities. node is a standalone, self-contained system with its own cameras and its own network. Processing stays on site, with no cloud required and no cloud costs. No footage leaves the site. It is not connected to your IT network or CCTV.

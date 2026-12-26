@@ -15,7 +15,7 @@ export default function About() {
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             We design, deploy, and manage edge AI systems for organisations that need
-            real-time visual intelligence — without the complexity.
+            real-time visual intelligence, without the complexity.
           </p>
         </div>
       </section>
@@ -26,13 +26,13 @@ export default function About() {
             <h2 className="text-3xl font-semibold mb-4">Our story</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               Praxis GB was founded in Greater Manchester. We saw that computer vision technology
-              was powerful but inaccessible — locked behind enterprise budgets, cloud dependencies,
+              was powerful but inaccessible, locked behind enterprise budgets, cloud dependencies,
               and IT complexity. We set out to change that.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Today, we build edge-deployed AI products that run on-site, on our own hardware,
               with no cloud dependency required. We handle the models, the infrastructure, and the
-              ongoing management — so our customers can focus on outcomes.
+              ongoing management, so our customers can focus on outcomes.
             </p>
           </div>
           <div className="rounded-3xl bg-[#f8f8fb] p-8 apple-card">
@@ -59,7 +59,7 @@ export default function About() {
         <div className="max-w-[980px] mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-semibold text-center mb-6">Our flagship product</h2>
           <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10">
-            node is our first product — edge-deployed safety monitoring, currently live in warehouses
+            node is our first product, edge-deployed safety monitoring, currently live in warehouses
             and logistics centres. It demonstrates what Praxis GB does: take a real-world problem,
             build a computer vision solution, and deploy it without cloud dependency.
           </p>
@@ -87,7 +87,7 @@ export default function About() {
               <div className="h-24 w-24 rounded-full bg-black/10 mx-auto mb-4 flex items-center justify-center text-sm text-muted-foreground">
                 Photo
               </div>
-              <h4 className="font-semibold mb-1">Tom Noble</h4>
+              <h3 className="font-semibold mb-1">Tom Noble</h3>
               <p className="text-sm text-muted-foreground">Founder</p>
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function About() {
         <div className="max-w-[980px] mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-semibold mb-4">Based in Greater Manchester</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            We're a UK company building for UK organisations — and beyond. If you have a problem
+            We're a UK company building for UK organisations, and beyond. If you have a problem
             that cameras can see, we'd like to hear about it.
           </p>
           <a

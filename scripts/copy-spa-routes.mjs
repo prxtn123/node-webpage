@@ -24,21 +24,6 @@ const distDir = join(process.cwd(), "dist");
 const indexPath = join(distDir, "index.html");
 const serverEntry = join(process.cwd(), ".ssr", "entry-server.js");
 
-const shellRoutes = [
-  "node",
-  "praxis",
-  "product",
-  "about",
-  "resources",
-  "contact",
-  "careers",
-  "privacy",
-  "terms",
-  "gdpr",
-  "how-it-works",
-  "missionzero",
-];
-
 const prerenderRoutes = [
   {
     url: "/",
@@ -73,6 +58,16 @@ const prerenderRoutes = [
     ],
   },
   {
+    url: "/terms",
+    outPath: join(distDir, "terms", "index.html"),
+    mustInclude: ["Privacy, GDPR &amp; Terms", "Terms of Use"],
+  },
+  {
+    url: "/gdpr",
+    outPath: join(distDir, "gdpr", "index.html"),
+    mustInclude: ["Privacy, GDPR &amp; Terms", "GDPR Compliance Statement"],
+  },
+  {
     url: "/missionzero",
     outPath: join(distDir, "missionzero", "index.html"),
     mustInclude: [
@@ -80,6 +75,68 @@ const prerenderRoutes = [
       "every workplace in the world",
       "This technology should keep people safe.",
       "93% accuracy",
+    ],
+  },
+  {
+    url: "/product",
+    outPath: join(distDir, "product", "index.html"),
+    mustInclude: ["A standalone, self-contained system.", "its own cameras and its own network"],
+  },
+  {
+    url: "/about",
+    outPath: join(distDir, "about", "index.html"),
+    mustInclude: ["Praxis GB builds computer vision that works.", "Tom Noble"],
+  },
+  {
+    url: "/resources",
+    outPath: join(distDir, "resources", "index.html"),
+    mustInclude: ["Warehouse safety guides", "Warehouse near-miss detection software UK"],
+  },
+  {
+    url: "/contact",
+    outPath: join(distDir, "contact", "index.html"),
+    mustInclude: ["Get in touch", "hello@praxisgb.com"],
+  },
+  {
+    url: "/careers",
+    outPath: join(distDir, "careers", "index.html"),
+    mustInclude: ["Join Praxis GB.", "No open positions right now"],
+  },
+  {
+    url: "/how-it-works",
+    outPath: join(distDir, "how-it-works", "index.html"),
+    mustInclude: ["How node works on a UK warehouse site", "its own cameras and its own network"],
+  },
+  {
+    url: "/warehouse-near-miss-detection",
+    outPath: join(distDir, "warehouse-near-miss-detection", "index.html"),
+    mustInclude: [
+      "Warehouse near-miss detection software for UK sites",
+      "standalone, self-contained system",
+    ],
+  },
+  {
+    url: "/forklift-pedestrian-proximity-monitoring",
+    outPath: join(distDir, "forklift-pedestrian-proximity-monitoring", "index.html"),
+    mustInclude: [
+      "Forklift and pedestrian proximity monitoring for warehouses",
+      "2.5m+",
+    ],
+  },
+  {
+    url: "/hi-vis-ppe-walkway-compliance",
+    outPath: join(distDir, "hi-vis-ppe-walkway-compliance", "index.html"),
+    mustInclude: [
+      "Automated hi-vis PPE and walkway compliance",
+      "missing hi-vis vests",
+    ],
+  },
+  {
+    url: "/warehouse-safety-indicators",
+    outPath: join(distDir, "warehouse-safety-indicators", "index.html"),
+    mustInclude: [
+      "Leading vs lagging warehouse safety indicators",
+      "RIDDOR reportables",
     ],
   },
 ];
@@ -108,6 +165,8 @@ function applyDocument(shell, appHtml, seo) {
     ["property", "og:title", seo.title],
     ["property", "og:description", seo.description],
     ["property", "og:type", "website"],
+    ["property", "og:site_name", "node by Praxis GB"],
+    ["property", "og:locale", "en_GB"],
     ["name", "twitter:card", "summary_large_image"],
     ["name", "twitter:title", seo.title],
     ["name", "twitter:description", seo.description],
@@ -123,7 +182,10 @@ function applyDocument(shell, appHtml, seo) {
       metas.push(["property", "og:image:width", String(seo.imageWidth)]);
       metas.push(["property", "og:image:height", String(seo.imageHeight)]);
     }
-    if (seo.imageAlt) metas.push(["property", "og:image:alt", seo.imageAlt]);
+    if (seo.imageAlt) {
+      metas.push(["property", "og:image:alt", seo.imageAlt]);
+      metas.push(["name", "twitter:image:alt", seo.imageAlt]);
+    }
   }
 
   for (const [attr, key, content] of metas) {
@@ -137,6 +199,8 @@ function applyDocument(shell, appHtml, seo) {
     } else {
       html = html.replace("</head>", `    ${canonical}\n  </head>`);
     }
+  } else {
+    html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, "");
   }
 
   if (seo.jsonLd) {
@@ -160,12 +224,6 @@ function applyDocument(shell, appHtml, seo) {
 const shell = readFileSync(indexPath, "utf8");
 assertSecurityMeta(shell, "Built index.html");
 
-for (const route of shellRoutes) {
-  const routeDir = join(distDir, route);
-  mkdirSync(routeDir, { recursive: true });
-  writeFileSync(join(routeDir, "index.html"), shell, "utf8");
-}
-
 const { render } = await import(pathToFileURL(serverEntry).href);
 
 for (const route of prerenderRoutes) {
@@ -176,18 +234,17 @@ for (const route of prerenderRoutes) {
       throw new Error(`Prerender of ${route.url} is missing expected text: ${snippet}`);
     }
   }
-  if (!page.includes(`<title>${seo.title}</title>`)) {
+  if (!page.includes(`<title>${escapeHtml(seo.title)}</title>`)) {
     throw new Error(`Prerender of ${route.url} has the wrong title`);
   }
   if (seo.canonical && !page.includes(`href="${seo.canonical}"`)) {
     throw new Error(`Prerender of ${route.url} is missing its canonical URL`);
+  }
+  if (seo.jsonLd && !page.includes('id="route-jsonld"')) {
+    throw new Error(`Prerender of ${route.url} is missing JSON-LD`);
   }
   assertSecurityMeta(page, `Prerender of ${route.url}`);
   mkdirSync(join(route.outPath, ".."), { recursive: true });
   writeFileSync(route.outPath, page, "utf8");
   console.log(`Prerendered ${route.url} -> ${route.outPath}`);
 }
-
-console.log(
-  `Copied SPA shell for routes: ${shellRoutes.filter((route) => route !== "node" && route !== "privacy" && route !== "missionzero").join(", ")}`,
-);
