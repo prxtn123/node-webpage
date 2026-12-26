@@ -14,7 +14,7 @@ export const ComplianceSection = () => {
       <div className="absolute inset-0">
         <img
           src="/images/compliance.jpg"
-          alt=""
+          alt="Warehouse operations area used for safety evidence and audit review"
           className="h-full w-full object-cover"
           loading="lazy"
         />

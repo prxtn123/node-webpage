@@ -27,7 +27,7 @@ export default function CaseStudiesSection() {
               <div className="mb-4 h-40 overflow-hidden rounded-2xl">
                 <img
                   src={caseStudy.image}
-                  alt={caseStudy.title}
+                  alt={`${caseStudy.title} at a UK warehouse or logistics site`}
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />

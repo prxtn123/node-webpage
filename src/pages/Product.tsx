@@ -95,10 +95,10 @@ export default function Product() {
             <div>
               <h2 className="text-3xl md:text-4xl font-semibold mb-4">Privacy, security, trust</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Edge-first architecture with data residency in the UK. Video stays on your premises — always.
+                Edge-first architecture with data residency in the UK. Video stays on your premises, always.
               </p>
               <ul className="space-y-3">
-                {["Edge-first architecture; video stays on-prem.", "Role-based access and audit trail.", "No cloud video processing — ever.", "DPA available on request."]
+                {["Edge-first architecture; video stays on-prem.", "Role-based access and audit trail.", "No cloud video processing, ever.", "DPA available on request."]
                   .map((doc) => (
                     <li key={doc} className="flex items-start gap-2 text-sm text-foreground">
                       <CheckCircle className="h-4 w-4 text-blue-500 mt-1" />

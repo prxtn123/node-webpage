@@ -8,7 +8,7 @@ export const HeroSection = () => {
       <div className="absolute inset-0">
         <img
           src="/images/hero-node.jpg"
-          alt=""
+          alt="Warehouse floor with people and materials handling equipment"
           className="h-full w-full object-cover"
           loading="eager"
         />

@@ -15,6 +15,13 @@ const footerLinks = {
     { name: "Careers", path: "/careers" },
     { name: "Contact", path: "/contact" },
   ],
+  guides: [
+    { name: "Resources", path: "/resources/" },
+    { name: "Near-miss detection", path: "/warehouse-near-miss-detection/" },
+    { name: "Proximity monitoring", path: "/forklift-pedestrian-proximity-monitoring/" },
+    { name: "Hi-vis and walkways", path: "/hi-vis-ppe-walkway-compliance/" },
+    { name: "Safety indicators", path: "/warehouse-safety-indicators/" },
+  ],
   legal: [
     { name: "Privacy", path: "/privacy" },
     { name: "Terms", path: "/terms" },
@@ -73,7 +80,7 @@ export const Footer = () => {
       {/* Main Footer */}
       <div className="border-t border-black/10">
         <div className="max-w-[980px] mx-auto px-6 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
             {/* Brand & Contact */}
             <div className="col-span-2">
               <Link to="/" className="inline-flex">
@@ -134,6 +141,19 @@ export const Footer = () => {
                         {link.name}
                       </button>
                     )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-medium text-foreground text-sm mb-4">Guides</h4>
+              <ul className="space-y-2">
+                {footerLinks.guides.map((link) => (
+                  <li key={link.name}>
+                    <Link to={link.path} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                      {link.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
