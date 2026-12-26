@@ -52,6 +52,15 @@ describe("route SEO", () => {
     expect(json).toContain("Praxis GB");
   });
 
+  it("keeps the Google Search Console verification file at the site root", () => {
+    const verification = readFileSync(
+      resolve(process.cwd(), "public/google1865b4e8cfcd872f.html"),
+    );
+    expect(verification.equals(Buffer.from("google-site-verification: google1865b4e8cfcd872f.html"))).toBe(
+      true,
+    );
+  });
+
   it("lists every indexable canonical in sitemap.xml", () => {
     const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
     for (const canonical of indexableCanonicals) {
